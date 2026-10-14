@@ -1,0 +1,22 @@
+*.iml
+*.swp
+.idea
+.DS_Store
+.vscode
+.tmp
+
+dist
+build
+node_modules
+CMakeUserPresets.json
+npm-debug.log
+# Dependencies
+node_modules/
+
+# Generated Vega build files
+build/
+
+# Old backup files
+src/App.tsx.before-backend-only
+src/App.tsx.day6-backup
+src/watchWiseApi.ts.before-backend-only
