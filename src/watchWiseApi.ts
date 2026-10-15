@@ -98,3 +98,33 @@ export async function checkWatchWiseBackend(): Promise<boolean> {
     return false;
   }
 }
+
+export async function getGroupWatchWiseRecommendation(
+  personOneVibe: string,
+  personTwoVibe: string,
+  personThreeVibe: string,
+): Promise<Record<string, unknown>> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/recommendations/group`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        personOneVibe,
+        personTwoVibe,
+        personThreeVibe,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Group recommendation failed (${response.status})`,
+    );
+  }
+
+  return response.json();
+}
+

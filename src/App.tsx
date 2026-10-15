@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
+import {BackHandler} from 'react-native';
 
 import {
 
@@ -16,7 +17,10 @@ import {
 
 import {TVFocusGuideView} from '@amazon-devices/react-native-kepler';
 
-import {getWatchWiseRecommendation} from './watchWiseApi';
+import {
+  getWatchWiseRecommendation,
+  getGroupWatchWiseRecommendation,
+} from './watchWiseApi';
 
 type Option = {
 
@@ -425,14 +429,57 @@ export const App = () => {
     'home' | 'recommendation' | 'group' | 'groupResult' | 'watchInfo'
 
   >('home');
+ 
 
   const [groupStep, setGroupStep] = useState(1);
+  const [groupApiTitle, setGroupApiTitle] = useState<string | null>(null);
 
   const [personOneVibe, setPersonOneVibe] = useState('funny');
 
   const [personTwoVibe, setPersonTwoVibe] = useState('action');
 
   const [personThreeVibe, setPersonThreeVibe] = useState('relax');
+  useEffect(() => {
+  const backSubscription = BackHandler.addEventListener(
+    'hardwareBackPress',
+    () => {
+      if (screen === 'watchInfo') {
+        setScreen(watchInfoOrigin);
+        return true;
+      }
+
+      if (screen === 'recommendation') {
+          setScreen('home');
+          return true;
+        }
+
+        if (screen === 'group') {
+          if (groupStep === 3) {
+            setGroupStep(2);
+          } else if (groupStep === 2) {
+            setGroupStep(1);
+          } else {
+            setScreen('home');
+          }
+          return true;
+}
+
+      if (screen === 'groupResult') {
+        setScreen('group');
+        setGroupStep(3);
+        return true;
+      }
+
+      if (screen === 'home') {
+        return false;
+      }
+
+      return false;
+    },
+  );
+
+  return () => backSubscription.remove();
+}, [screen, watchInfoOrigin, groupStep]);
 
   const displayedRecommendation: Omit<
 
@@ -494,27 +541,40 @@ export const App = () => {
 
   };
 
-  const nextGroupPerson = () => {
+  
+const nextGroupPerson = async () => {
+  if (groupStep === 1) {
+    setGroupStep(2);
+    return;
+  }
 
-    if (groupStep === 1) {
+  if (groupStep === 2) {
+    setGroupStep(3);
+    return;
+  }
 
-      setGroupStep(2);
+  try {
+    setGroupApiTitle(null);
 
-      return;
+    const result = await getGroupWatchWiseRecommendation(
+      personOneVibe,
+      personTwoVibe,
+      personThreeVibe,
+    );
 
-    }
+    console.log('WatchWise: Group backend response', result);
 
-    if (groupStep === 2) {
-
-      setGroupStep(3);
-
-      return;
-
-    }
+    setGroupApiTitle(
+      typeof result.title === 'string' ? result.title : null,
+    );
 
     setScreen('groupResult');
+  } catch (error) {
+    console.error('WatchWise: Group recommendation failed', error);
+    setScreen('groupResult');
+  }
+};
 
-  };
 
   const backHome = () => {
 
@@ -838,7 +898,7 @@ export const App = () => {
 
               <Text style={styles.groupMovieTitle}>
 
-                {groupRecommendation.title}
+               {groupApiTitle ?? groupRecommendation.title}
 
               </Text>
 
