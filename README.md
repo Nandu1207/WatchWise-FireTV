@@ -2,16 +2,16 @@
 
 **Less Debate. More Movie Nights.**
 
-WatchWise AI is a movie recommendation app built for Amazon Fire TV using React Native and the Vega development environment. It helps users spend less time deciding what to watch and more time enjoying movie nights.
+WatchWise AI is a movie recommendation app built for Amazon Fire TV using React Native and Amazon's Vega development environment. It helps users spend less time deciding what to watch and more time enjoying movie nights.
 
 ## ✨ Features
 
-- 🎬 **Personalized Recommendations** — Get recommendations based on your preferred mood, vibe, and available watching time.
-- 👥 **Group Blend** — Find a movie suggestion that brings different group preferences together.
-- ⚡ **Quick Decisions** — Reduce the time spent debating what to watch.
+- 🎬 **Personalized Recommendations** — Get recommendations based on mood, vibe, and available watching time.
+- 👥 **Group Blend** — Find a movie suggestion that balances different group preferences.
+- ⚡ **Quick Decisions** — Spend less time debating what to watch.
 - 💡 **Recommendation Explanations** — See why a movie was suggested.
-- 🔗 **Backend Integration** — Connects to a Spring Boot backend API to retrieve recommendations.
-- 📺 **Fire TV Experience** — Designed for a TV-friendly viewing experience using Amazon's Vega platform.
+- 🔗 **Backend Integration** — Uses a Spring Boot REST API for recommendations.
+- 📺 **TV-Friendly Experience** — Built for the Fire TV experience using Amazon Vega.
 
 ## 🛠️ Tech Stack
 
@@ -24,10 +24,11 @@ WatchWise AI is a movie recommendation app built for Amazon Fire TV using React 
 - Java
 - Spring Boot
 - REST API
+- Maven Wrapper
 
 ## 🏗️ Architecture
 
-The application frontend collects user preferences and sends requests to the backend recommendation API. The Spring Boot backend processes the selected mood and available time, then returns a recommendation with a match score and explanation.
+The frontend collects user preferences and sends them to the backend. The backend processes the selected mood and available time, then returns a movie recommendation with a match score and explanation.
 
 ```text
 User Preferences
@@ -36,7 +37,7 @@ Fire TV App (React Native)
        ↓
 Spring Boot REST API
        ↓
-Recommendation Engine
+Rule-Based Recommendation Engine
        ↓
 Movie Recommendation
 ```
@@ -46,11 +47,11 @@ Movie Recommendation
 ### Prerequisites
 
 - Node.js and npm
-- Java Development Kit (JDK)
+- Java Development Kit (JDK) compatible with the project
 - Amazon Vega SDK and CLI
 - Vega Simulator
 
-The project includes a Maven wrapper, so a separate Maven installation may not be necessary.
+The repository includes a Maven Wrapper, so a separate Maven installation may not be necessary.
 
 ### 1. Clone the Repository
 
@@ -59,34 +60,38 @@ git clone https://github.com/Nandu1207/WatchWise-FireTV.git
 cd WatchWise-FireTV
 ```
 
-### 2. Run the Frontend
+### 2. Install Frontend Dependencies
 
-Install dependencies:
+From the repository root, run:
 
 ```bash
 npm install
 ```
 
-Build the Vega application:
+### 3. Build the Vega Application
+
+Run:
 
 ```bash
 npx react-native build-vega
 ```
 
-Follow the Amazon Vega documentation to launch the built application in the simulator.
+Follow the Amazon Vega documentation to launch the built application in the Vega Simulator.
 
-### 3. Run the Backend
+### 4. Run the Backend
 
-Open a separate terminal from the repository root:
+Open a separate terminal at the repository root and run:
 
 ```bash
 cd backend
 ./mvnw spring-boot:run
 ```
 
-The backend runs on port `8080` by default. Ensure the simulator can reach the backend and configure the frontend API base URL in `src/watchWiseApi.ts` to use the correct reachable address.
+The backend listens on port `8080` by default. Keep it running while testing backend-powered recommendations.
 
-**Note:** The backend must be running for backend-powered recommendations to work.
+### 5. Configure Backend Connectivity
+
+In `src/watchWiseApi.ts`, set the API base URL to an address the simulator can reach. The correct address depends on your development environment and network. Make sure your computer's firewall and network settings allow the simulator to reach the backend.
 
 ## 🎯 Project Goal
 
@@ -96,13 +101,13 @@ WatchWise AI aims to make choosing entertainment simpler and more enjoyable, esp
 
 - Smarter recommendations using AI/ML.
 - Integration with movie databases for richer information.
-- Direct links to supported streaming platforms.
+- Links to supported streaming platforms.
 - Enhanced group preference matching.
-- Improved recommendation personalization.
+- More personalized recommendations.
 
 ## 📝 Current Status
 
-The project includes mood-based recommendations, group recommendation functionality, and backend API integration. The recommendation engine currently uses rule-based logic rather than a trained AI/ML model.
+The project includes mood-based recommendations, Group Blend functionality, and backend API integration. The recommendation engine currently uses **rule-based logic**, not a trained AI/ML model.
 
 The **Watch Now** screen provides movie information; actual movie playback is not currently implemented.
 
