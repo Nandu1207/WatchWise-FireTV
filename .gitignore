@@ -20,3 +20,4 @@ build/
 src/App.tsx.before-backend-only
 src/App.tsx.day6-backup
 src/watchWiseApi.ts.before-backend-only
+buildinfo.json
