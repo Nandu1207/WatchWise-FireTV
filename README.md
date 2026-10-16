@@ -27,7 +27,7 @@ WatchWise AI is a movie recommendation app built for Amazon Fire TV using React 
 
 ## 🏗️ Architecture
 
-The application frontend collects the user's preferences and sends a request to the backend recommendation API. The Spring Boot backend processes the selected mood and available time, then returns a recommended title with a match score and explanation.
+The application frontend collects user preferences and sends requests to the backend recommendation API. The Spring Boot backend processes the selected mood and available time, then returns a recommendation with a match score and explanation.
 
 ```text
 User Preferences
@@ -47,18 +47,19 @@ Movie Recommendation
 
 - Node.js and npm
 - Java Development Kit (JDK)
-- Maven
 - Amazon Vega SDK and CLI
 - Vega Simulator
 
-### Run the Frontend
+The project includes a Maven wrapper, so a separate Maven installation may not be necessary.
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Nandu1207/WatchWise-FireTV.git
 cd WatchWise-FireTV
 ```
+
+### 2. Run the Frontend
 
 Install dependencies:
 
@@ -72,9 +73,20 @@ Build the Vega application:
 npx react-native build-vega
 ```
 
-### Run the Backend
+Follow the Amazon Vega documentation to launch the built application in the simulator.
 
-Start the Spring Boot backend separately and ensure it is accessible to the Fire TV simulator. Configure the frontend API base URL in `src/watchWiseApi.ts` to match your backend's reachable IP address and port.
+### 3. Run the Backend
+
+Open a separate terminal from the repository root:
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+
+The backend runs on port `8080` by default. Ensure the simulator can reach the backend and configure the frontend API base URL in `src/watchWiseApi.ts` to use the correct reachable address.
+
+**Note:** The backend must be running for backend-powered recommendations to work.
 
 ## 🎯 Project Goal
 
@@ -90,7 +102,9 @@ WatchWise AI aims to make choosing entertainment simpler and more enjoyable, esp
 
 ## 📝 Current Status
 
-The project includes mood-based recommendations, group recommendation functionality, and backend API integration. The **Watch Now** screen provides movie information; actual movie playback is not currently implemented.
+The project includes mood-based recommendations, group recommendation functionality, and backend API integration. The recommendation engine currently uses rule-based logic rather than a trained AI/ML model.
+
+The **Watch Now** screen provides movie information; actual movie playback is not currently implemented.
 
 ---
 
