@@ -1022,7 +1022,7 @@ const nextGroupPerson = async () => {
               title="WATCH NOW"
               primary={true}
               onPress={() => {
-                setWatchInfoTitle(groupRecommendation.title);
+                setWatchInfoTitle(groupApiTitle ?? groupRecommendation.title);
                 setWatchInfoOrigin('groupResult');
                 setScreen('watchInfo');
               }}
